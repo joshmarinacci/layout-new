@@ -97,7 +97,8 @@ export function SelectionPanel({
     const keyOf = (kinds: string[]) => common.find(([, component]) => kinds.includes(component.kind))?.[0];
     const fillKey = keyOf(['fill-component']);
     const strokeKey = keyOf(['stroke-component']);
-    const radiusKey = keyOf(['rounded-corner-component', 'circle-like-component']);
+    // Only rounded corners: a circle's radius isn't a corner, and the property sheet already edits it.
+    const radiusKey = keyOf(['rounded-corner-component']);
     const tabs = [
         fillKey && 'fill',
         strokeKey && 'stroke',

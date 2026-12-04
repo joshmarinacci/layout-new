@@ -22,12 +22,23 @@ test.describe('selection panel', () => {
         await expect(panel(page)).toHaveCount(0);
         await clickCanvas(page, 200, 200);
         await expect(panel(page)).toBeVisible();
-        await expect(panel(page).getByRole('tab')).toHaveText(['Fill', 'Stroke', 'Corners']);
+        await expect(panel(page).getByRole('tab')).toHaveText(['Fill', 'Stroke']);
         await expectBeside(page, 170, 170, 230, 230);
         await page.keyboard.press('Escape');
         await clickCanvas(page, 400, 400);
         await expect(panel(page)).toHaveCount(0);
         expect(errors).toEqual([]);
+    });
+
+    test('offers a Corners tab for rounded rectangles but not for circles', async ({page}) => {
+        await openEditor(page);
+        await clickCanvas(page, 50, 50);
+        await expect(panel(page).getByRole('tab')).toHaveText(['Fill', 'Stroke', 'Corners']);
+        await clickCanvas(page, 400, 400);
+        await clickCanvas(page, 200, 200);
+        await expect(panel(page).getByRole('tab')).toHaveText(['Fill', 'Stroke']);
+        // The circle's radius is still editable in the property sheet.
+        await expect(property(page, 'radius')).toHaveValue('30');
     });
 
     test('fades out while a shape is dragged and returns beside it afterwards', async ({page}) => {
